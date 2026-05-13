@@ -1,33 +1,30 @@
-### Late Attendance
+# Late Attendance
 
-app for Late Attendance
+Late Attendance is a small ERPNext app for a hiring assessment. It checks late employee check-ins, fetches the current temperature for the employee's city, and sends a late-arrival email.
 
-### Installation
+## Requirements
 
-You can install this app using the [bench](https://github.com/frappe/bench) CLI:
+- ERPNext
+- OpenWeatherMap API key
 
-```bash
-cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch develop
-bench install-app late_attendance
-```
-
-### Contributing
-
-This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
+## Installation
 
 ```bash
-cd apps/late_attendance
-pre-commit install
+bench --site <site> install-app late_attendance
+bench --site <site> migrate
 ```
 
-Pre-commit is configured to use the following tools for checking and formatting your code:
+## Setup
 
-- ruff
-- eslint
-- prettier
-- pyupgrade
+1. Run migrate so the custom fields and DocType are created.
+2. Open `Late Attendance Settings` in Desk.
+3. Save your OpenWeatherMap API key in `OpenWeather API Key`.
+4. Fill `custom_city` on employee records.
 
-### License
+The scheduler runs every 15 minutes between `9:00 AM` and `11:59 PM`.
 
-mit
+## Manual Check
+
+```bash
+bench --site <site> execute late_attendance.attendance.send_late_attendance_emails
+```

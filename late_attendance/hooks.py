@@ -1,14 +1,14 @@
 app_name = "late_attendance"
 app_title = "Late Attendance"
-app_publisher = "me"
-app_description = "app for Late Attendance"
-app_email = "test@test.com"
+app_publisher = "Mahmoud Hussein"
+app_description = "Late attendance email assessment app"
+app_email = "mahmudhussain2001ab@gmail.com"
 app_license = "mit"
 
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["frappe/erpnext"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -82,8 +82,8 @@ app_license = "mit"
 # Installation
 # ------------
 
-# before_install = "late_attendance.install.before_install"
-# after_install = "late_attendance.install.after_install"
+after_install = "late_attendance.setup.setup_customizations"
+after_migrate = "late_attendance.setup.setup_customizations"
 
 # Uninstallation
 # ------------
@@ -148,23 +148,13 @@ app_license = "mit"
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"late_attendance.tasks.all"
-# 	],
-# 	"daily": [
-# 		"late_attendance.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"late_attendance.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"late_attendance.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"late_attendance.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	"cron": {
+		"*/15 9-23 * * *": [
+			"late_attendance.attendance.send_late_attendance_emails",
+		]
+	}
+}
 
 # Testing
 # -------
@@ -246,4 +236,3 @@ app_license = "mit"
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
-

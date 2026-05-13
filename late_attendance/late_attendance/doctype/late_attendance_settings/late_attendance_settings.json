@@ -1,0 +1,46 @@
+{
+ "actions": [],
+ "creation": "2025-08-25 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "openweather_section",
+  "openweather_api_key"
+ ],
+ "fields": [
+  {
+   "fieldname": "openweather_section",
+   "fieldtype": "Section Break",
+   "label": "OpenWeatherMap"
+  },
+  {
+   "description": "Used to fetch the current temperature for the employee city.",
+   "fieldname": "openweather_api_key",
+   "fieldtype": "Password",
+   "label": "OpenWeather API Key",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2025-08-25 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Late Attendance",
+ "name": "Late Attendance Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 0
+}
